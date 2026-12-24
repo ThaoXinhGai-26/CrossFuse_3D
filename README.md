@@ -26,14 +26,16 @@ Trong quy trình gán nhãn dữ liệu đa cảm biến, việc gán nhãn th�
 ## Kiến trúc đề xuất
 
 ```text
-fusionlabel-studio/
-├── apps/
-│   ├── web/                 # UI: 3D/2D viewer, bảng thuộc tính, workflow QC/Member
-│   └── api/                 # Backend: auth, RBAC, batch/task, audit log, export
-├── workers/
-│   ├── centerpoint/         # GPU worker: LiDAR 3D detection
-│   ├── sam3/                # GPU worker: 2D detection/segmentation
-│   └── cross_check/         # Projection 3D->2D, IoU/overlap, sinh cờ cảnh báo
-├── docs/
-│   └── CHECKPOINT.md        # Mốc nghiệm thu & danh sách công việc chi tiết
-└── docker-compose.yml
+CrossFuse_3D/
+├── web/                  # giao diện xem 3D/2D, màn hình QC và thành viên
+├── api/                  # FastAPI: đăng nhập, giao việc, lịch sử sửa
+├── pipeline/             # chạy bằng dòng lệnh trên máy GPU
+│   ├── importers/        # đọc nuScenes, sau này thêm dữ liệu công ty
+│   ├── centerpoint/
+│   ├── sam3/
+│   ├── fusion/           # chiếu 3D→2D, ghép kết quả, gắn cờ
+│   └── exporters/
+├── schema/               # định dạng nhãn dùng chung cho các phần
+├── rules/                # profile_a.yaml, profile_b.yaml
+├── tests/                # trước hết kiểm tra phép chiếu và ghép hộp
+└── docs/
