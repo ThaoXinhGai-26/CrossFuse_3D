@@ -5,7 +5,7 @@ Hệ thống tiền gán nhãn tự động, kiểm tra chéo đa cảm biến v
 
 Trong quy trình gán nhãn dữ liệu đa cảm biến, việc gán nhãn thủ công trực tiếp trên chuỗi frame (sequence/keyframe) tốn nhiều thời gian và dễ sót lỗi đặc trưng của cảm biến như bóng phản xạ/nhiễu dọc LiDAR, vật bị che khuất hoặc lệch kích thước hộp 3D[cite: 1, 3, 6].
 
-**FusionLabel Studio** giải quyết bài toán này theo luồng:
+**CrossFuse_3D** giải quyết bài toán này theo luồng:
 1. **QC nhận dataset** và kiểm tra tính hợp lệ (file LiDAR, ảnh đa camera, ma trận calibration, timestamp).
 2. **Chạy tiền gán nhãn tự động** bằng **CenterPoint** (phát hiện hộp 3D trên LiDAR) và **SAM 3** (phát hiện/phân đoạn vật thể trên ảnh 2D).
 3. **Kiểm tra chéo (Cross-Check)** bằng cách chiếu hộp 3D sang 2D để phân loại khớp/lệch và gắn cờ cảnh báo cho các ca cần rà soát.
